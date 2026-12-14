@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre Yemma</title>
+<meta name="claude:search" content="Une page de Noël à offrir, avec des messages vocaux de ses enfants à écouter. On appuie sur un grand bouton doré pour lancer chaque message. Fond rouge profond, boules de Noël dorées et flocons de neige, comme une carte de vœux qui parle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#7a1424,#4a0b16);--deep:light-dark(#5e0d1a,#330710);--card:light-dark(#fbf4e8,#2a0a10);--ink:light-dark(#2b1a14,#f6ead6);--cream:#f8ecd6;--gold:#d8b45e;--gold2:#a9833a;--mute:light-dark(#6d574a,#cdb79a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;text-align:center;padding:0 16px 28px;overflow:hidden}
+.hero svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+h1{font:400 clamp(52px,14vw,84px)/1.05 "Great Vibes",cursive;color:var(--gold);margin:-6px 0 0;padding-top:.15em}
+.sub{margin:10px auto 0;max-width:30ch;color:var(--cream);font-size:18px}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style>
+<header class="hero">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <svg viewBox="0 0 520 250" role="img" aria-label="Trois boules de Noël dorées suspendues">
+    <defs>
+      <radialGradient id="b1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c9"/><stop offset=".45" stop-color="#d8b45e"/><stop offset="1" stop-color="#8a6624"/></radialGradient>
+      <radialGradient id="b2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f3e6cf"/><stop offset="1" stop-color="#bfa47a"/></radialGradient>
+    </defs>
+    <g stroke="#d8b45e" stroke-width="1.5">
+      <line x1="140" y1="0" x2="140" y2="96"/><line x1="260" y1="0" x2="260" y2="132"/><line x1="380" y1="0" x2="380" y2="80"/>
+    </g>
+    <g fill="#d8b45e"><rect x="131" y="94" width="18" height="12" rx="2"/><rect x="250" y="130" width="20" height="13" rx="2"/><rect x="371" y="78" width="18" height="12" rx="2"/></g>
+    <circle cx="140" cy="140" r="38" fill="url(#b2)"/>
+    <circle cx="260" cy="190" r="50" fill="url(#b1)"/>
+    <circle cx="380" cy="122" r="36" fill="url(#b1)"/>
+    <g fill="none" stroke="#a9833a" stroke-width="1.5" opacity=".7">
+      <path d="M216 178 Q260 196 304 178"/><path d="M212 200 Q260 220 308 200"/>
+      <path d="M106 140 Q140 154 174 140"/>
+    </g>
+    <g fill="#d8b45e">
+      <path d="M60 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+      <path d="M462 150 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/>
+      <circle cx="470" cy="50" r="3"/><circle cx="40" cy="190" r="3"/>
+    </g>
+  </svg>
+  <h1>Notre Yemma</h1>
+  <p class="sub">Sandy et Koralane ont un message pour toi. Appuie sur le bouton doré pour l'écouter.</p>
+</header>
+
+<style>
+main{max-width:560px;margin:0 auto;padding:0 16px 40px;display:grid;gap:18px}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1.5px solid var(--gold)}
+.play{width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fff1c2,#d8b45e 50%,#8a6624);display:grid;place-items:center;color:#4a0b16;box-shadow:0 4px 14px rgba(138,102,36,.45)}
+.play:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.play:disabled{filter:grayscale(.6);opacity:.55;cursor:default}
+.play svg{width:30px;height:30px}
+.who{font-size:14px;color:var(--mute);margin:0}
+.name{font:400 40px/1.1 "Great Vibes",cursive;color:var(--gold2);margin:0}
+.bar{margin-top:10px;height:8px;border-radius:8px;background:light-dark(#eadbc2,#4b2a24);cursor:pointer;position:relative}
+.bar span{position:absolute;inset:0 auto 0 0;width:0;border-radius:8px;background:linear-gradient(90deg,#a9833a,#e6c878)}
+.time{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.soon{font-size:15px;color:var(--mute);margin:6px 0 0}
+footer{text-align:center;padding:10px 16px 48px;font:400 34px/1.2 "Great Vibes",cursive;color:var(--gold)}
+footer small{display:block;font:15px Jost,sans-serif;color:var(--cream);opacity:.85;margin-top:6px}
+</style>
+<main id="list"></main>
+<footer>On t'aime Yemma ♥<small>Sandy &amp; Koralane</small></footer>
+
+<script>
+{
+const msgs=[
+  {name:"Sandy",who:"Le message de ton fils",src:"sandy.mp3"},
+  {name:"Koralane",who:"Le message de ta fille",src:"koralane.mp3"}
+];
+const icoPlay='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const icoPause='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+const list=document.getElementById("list");
+list.innerHTML=msgs.map((m,i)=>`
+<section class="card">
+  <button class="play" id="p${i}" ${m.src?"":"disabled"} aria-label="Écouter le message de ${m.name}">${icoPlay}</button>
+  <div>
+    <p class="who">${m.who}</p>
+    <p class="name">${m.name}</p>
+    ${m.src?`<div class="bar" id="b${i}" role="slider" aria-label="Position dans le message" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span id="f${i}"></span></div>
+    <div class="time"><span id="c${i}">0:00</span><span id="d${i}">0:00</span></div>`:`<p class="soon">Message bientôt disponible</p>`}
+  </div>
+</section>`).join("");
+const players=msgs.map((m,i)=>{
+  if(!m.src)return null;
+  const a=new Audio(m.src);a.preload="metadata";
+  const btn=document.getElementById("p"+i),bar=document.getElementById("b"+i),fill=document.getElementById("f"+i),cur=document.getElementById("c"+i),dur=document.getElementById("d"+i);
+  a.addEventListener("loadedmetadata",()=>{dur.textContent=fmt(a.duration)});
+  a.addEventListener("timeupdate",()=>{const p=a.duration?a.currentTime/a.duration*100:0;fill.style.width=p+"%";cur.textContent=fmt(a.currentTime);bar.setAttribute("aria-valuenow",Math.round(p))});
+  a.addEventListener("ended",()=>{btn.innerHTML=icoPlay;fill.style.width="0%";cur.textContent="0:00"});
+  btn.addEventListener("click",async()=>{
+    if(a.paused){players.forEach(p=>{if(p&&p.a!==a&&!p.a.paused){p.a.pause();p.btn.innerHTML=icoPlay}});try{await a.play();btn.innerHTML=icoPause}catch(e){}}
+    else{a.pause();btn.innerHTML=icoPlay}
+  });
+  const seek=x=>{const r=bar.getBoundingClientRect();if(a.duration)a.currentTime=Math.max(0,Math.min(1,(x-r.left)/r.width))*a.duration};
+  bar.addEventListener("click",e=>seek(e.clientX));
+  bar.addEventListener("keydown",e=>{if(e.key==="ArrowRight")a.currentTime=Math.min(a.duration||0,a.currentTime+5);if(e.key==="ArrowLeft")a.currentTime=Math.max(0,a.currentTime-5)});
+  return {a,btn};
+});
+const snow=document.getElementById("snow");
+snow.innerHTML=Array.from({length:26},()=>{const s=2+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s"></i>`}).join("");
+}
+</script>
+</body>
+</html>
